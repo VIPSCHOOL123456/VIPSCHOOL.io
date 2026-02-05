@@ -20,7 +20,7 @@
         }
         
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
             background: white;
             border-radius: 12px;
@@ -106,6 +106,24 @@
             background: #218838;
         }
         
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
         .questionnaire-list {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -135,6 +153,18 @@
             color: #6c757d;
             font-size: 14px;
             margin-bottom: 15px;
+        }
+        
+        .questionnaire-card .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+            min-width: auto;
         }
         
         .form-group {
@@ -168,45 +198,84 @@
             padding: 20px;
             border-radius: 8px;
             margin-bottom: 20px;
+            border: 1px solid #e9ecef;
         }
         
-        .options {
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .question-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #182848;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
             margin-top: 15px;
         }
         
-        .option {
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .option-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .option-item.selected {
+            background-color: #e3f2fd;
+            border-color: #4b6cb7;
+        }
+        
+        .radio-input, .checkbox-input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: #4b6cb7;
+        }
+        
+        .option-label {
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            flex-grow: 1;
+        }
+        
+        .text-answer {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 16px;
+            resize: vertical;
+        }
+        
+        .option-input-group {
+            display: flex;
+            align-items: center;
             margin-bottom: 10px;
         }
         
-        .option input {
-            width: auto;
+        .option-input {
+            flex: 1;
             margin-right: 10px;
-        }
-        
-        .option label {
-            display: inline;
-            font-weight: normal;
-        }
-        
-        .actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        
-        .btn-small {
-            padding: 8px 15px;
-            font-size: 14px;
-            min-width: auto;
-        }
-        
-        .btn-danger {
-            background: #dc3545;
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background: #c82333;
         }
         
         .results {
@@ -236,6 +305,42 @@
             padding: 5px 10px;
             border-radius: 4px;
             font-size: 14px;
+        }
+        
+        .admin-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .password-input {
+            max-width: 300px;
+            margin: 20px 0;
+        }
+        
+        .response-item {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .response-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .response-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
         }
         
         footer {
@@ -292,6 +397,10 @@
             .questionnaire-list {
                 grid-template-columns: 1fr;
             }
+            
+            .option-item {
+                padding: 10px 12px;
+            }
         }
     </style>
 </head>
@@ -299,7 +408,7 @@
     <div class="container">
         <header>
             <h1>VIPSCHOOL问卷调查平台</h1>
-            <p class="subtitle">创建、发布和分析您的问卷调查</p>
+            <p class="subtitle">创建、发布、填写和分析您的问卷调查</p>
         </header>
         
         <div class="content">
@@ -312,6 +421,7 @@
                     <button class="btn-primary" onclick="showSection('create')">创建新问卷</button>
                     <button class="btn-secondary" onclick="showSection('fill')">填写问卷</button>
                     <button class="btn-success" onclick="showSection('results')">查看结果</button>
+                    <button class="btn-warning" onclick="showSection('admin')">站长后台</button>
                 </div>
                 
                 <h3 style="margin-top: 30px;">现有问卷</h3>
@@ -360,6 +470,10 @@
                     <!-- 问卷内容将通过JavaScript动态生成 -->
                 </div>
                 
+                <div class="response-message" id="responseMessage">
+                    感谢您的反馈！您的回答已提交。
+                </div>
+                
                 <div class="nav-buttons">
                     <button class="btn-success" onclick="submitQuestionnaire()" style="display: none;" id="submitBtn">提交问卷</button>
                     <button class="btn-secondary" onclick="showSection('home')">返回首页</button>
@@ -386,6 +500,28 @@
                     <button class="btn-secondary" onclick="showSection('home')">返回首页</button>
                 </div>
             </div>
+            
+            <!-- 站长后台部分 -->
+            <div id="admin" class="section">
+                <h2>站长后台管理系统</h2>
+                <p>请输入密码访问后台数据：</p>
+                
+                <div class="form-group password-input">
+                    <input type="password" id="adminPassword" placeholder="输入站长密码">
+                    <button class="btn-primary" onclick="checkAdminPassword()" style="margin-top: 10px;">验证身份</button>
+                </div>
+                
+                <div id="adminPanel" class="admin-panel" style="display: none;">
+                    <h3>所有问卷数据统计</h3>
+                    <div id="adminResults">
+                        <!-- 管理员查看的所有数据将在这里显示 -->
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="showSection('home')">返回首页</button>
+                </div>
+            </div>
         </div>
         
         <footer>
@@ -395,34 +531,70 @@
     </div>
 
     <script>
-        // 显示指定部分，隐藏其他部分
+        // 修复1：在页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeStorage();
+            displayQuestionnaireList();
+        });
+
+        // 修复2：显示指定部分，隐藏其他部分
         function showSection(sectionId) {
             document.querySelectorAll('.section').forEach(section => {
                 section.classList.remove('active');
             });
             document.getElementById(sectionId).classList.add('active');
             
-            // 根据显示的部分执行特定操作
             if (sectionId === 'home') {
                 displayQuestionnaireList();
             } else if (sectionId === 'fill') {
                 loadQuestionnairesForFilling();
             } else if (sectionId === 'results') {
                 loadQuestionnairesForResults();
+            } else if (sectionId === 'admin') {
+                document.getElementById('adminPanel').style.display = 'none';
+                document.getElementById('adminPassword').value = '';
             }
         }
         
-        // 初始化数据存储
+        // 修复3：初始化数据存储
         function initializeStorage() {
             if (!localStorage.getItem('questionnaires')) {
-                localStorage.setItem('questionnaires', JSON.stringify([]));
+                const sampleQuestionnaires = [
+                    {
+                        id: 1,
+                        title: "用户满意度调查",
+                        description: "了解您对我们服务的满意程度",
+                        questions: [
+                            {
+                                text: "您对我们的服务满意吗？",
+                                type: "radio",
+                                options: ["非常满意", "满意", "一般", "不满意"]
+                            },
+                            {
+                                text: "您是通过什么渠道了解我们的？",
+                                type: "checkbox",
+                                options: ["朋友推荐", "社交媒体", "广告", "搜索引擎", "其他"]
+                            },
+                            {
+                                text: "请提出改进建议：",
+                                type: "text",
+                                options: []
+                            }
+                        ],
+                        created: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('questionnaires', JSON.stringify(sampleQuestionnaires));
             }
             if (!localStorage.getItem('responses')) {
                 localStorage.setItem('responses', JSON.stringify([]));
             }
+            if (!localStorage.getItem('nextQuestionnaireId')) {
+                localStorage.setItem('nextQuestionnaireId', '2');
+            }
         }
         
-        // 显示问卷列表
+        // 修复4：显示问卷列表
         function displayQuestionnaireList() {
             const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
             const container = document.getElementById('questionnaireList');
@@ -437,6 +609,7 @@
                     <h3>${q.title}</h3>
                     <p>${q.description || '无描述'}</p>
                     <p><strong>问题数量:</strong> ${q.questions.length}</p>
+                    <p><strong>创建时间:</strong> ${new Date(q.created).toLocaleDateString()}</p>
                     <div class="actions">
                         <button class="btn-primary btn-small" onclick="fillQuestionnaire(${index})">填写</button>
                         <button class="btn-secondary btn-small" onclick="viewResults(${index})">结果</button>
@@ -446,64 +619,74 @@
             `).join('');
         }
         
-        // 添加新问题
+        // 修复5：添加新问题
         function addQuestion() {
             const container = document.getElementById('questionsContainer');
             const questionCount = container.children.length;
             
             const questionHTML = `
                 <div class="question" id="question-${questionCount}">
+                    <div class="question-header">
+                        <div class="question-title">问题 ${questionCount + 1}</div>
+                        <button class="btn-danger btn-small" onclick="removeQuestion(${questionCount})">删除问题</button>
+                    </div>
                     <div class="form-group">
-                        <label>问题 ${questionCount + 1}</label>
-                        <input type="text" placeholder="输入问题内容" class="question-text">
+                        <label>问题内容</label>
+                        <input type="text" class="question-text" placeholder="输入问题内容">
                     </div>
                     <div class="form-group">
                         <label>问题类型</label>
-                        <select class="question-type" onchange="updateOptions(${questionCount})">
+                        <select class="question-type" onchange="updateQuestionOptions(${questionCount})">
                             <option value="text">文本回答</option>
                             <option value="radio">单选</option>
                             <option value="checkbox">多选</option>
                         </select>
                     </div>
-                    <div class="options" id="options-${questionCount}">
-                        <div class="option">
-                            <input type="text" placeholder="选项1" class="option-input">
+                    <div class="options-container" id="options-${questionCount}" style="display: block;">
+                        <div class="option-input-group">
+                            <input type="text" class="option-input" placeholder="选项1">
                             <button class="btn-danger btn-small" onclick="removeOption(this)">删除</button>
                         </div>
-                        <div class="option">
-                            <input type="text" placeholder="选项2" class="option-input">
+                        <div class="option-input-group">
+                            <input type="text" class="option-input" placeholder="选项2">
                             <button class="btn-danger btn-small" onclick="removeOption(this)">删除</button>
                         </div>
                     </div>
-                    <button class="btn-primary btn-small" onclick="addOption(${questionCount})">添加选项</button>
-                    <button class="btn-danger btn-small" onclick="removeQuestion(${questionCount})">删除问题</button>
+                    <button class="btn-primary btn-small" onclick="addOption(${questionCount})" style="margin-top: 10px;">添加选项</button>
                 </div>
             `;
             
             container.insertAdjacentHTML('beforeend', questionHTML);
         }
         
-        // 更新问题选项
-        function updateOptions(questionIndex) {
+        // 修复6：更新问题选项
+        function updateQuestionOptions(questionIndex) {
             const questionElement = document.getElementById(`question-${questionIndex}`);
+            if (!questionElement) return;
+            
             const type = questionElement.querySelector('.question-type').value;
             const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const addOptionBtn = questionElement.querySelector('button[onclick*="addOption"]');
             
             if (type === 'text') {
                 optionsContainer.style.display = 'none';
+                addOptionBtn.style.display = 'none';
             } else {
                 optionsContainer.style.display = 'block';
+                addOptionBtn.style.display = 'inline-block';
             }
         }
         
-        // 添加选项
+        // 修复7：添加选项
         function addOption(questionIndex) {
             const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            if (!optionsContainer) return;
+            
             const optionCount = optionsContainer.children.length;
             
             const optionHTML = `
-                <div class="option">
-                    <input type="text" placeholder="选项${optionCount + 1}" class="option-input">
+                <div class="option-input-group">
+                    <input type="text" class="option-input" placeholder="选项${optionCount + 1}">
                     <button class="btn-danger btn-small" onclick="removeOption(this)">删除</button>
                 </div>
             `;
@@ -511,32 +694,51 @@
             optionsContainer.insertAdjacentHTML('beforeend', optionHTML);
         }
         
-        // 删除选项
+        // 修复8：删除选项
         function removeOption(button) {
             button.parentElement.remove();
         }
         
-        // 删除问题
+        // 修复9：删除问题
         function removeQuestion(questionIndex) {
-            document.getElementById(`question-${questionIndex}`).remove();
+            const questionElement = document.getElementById(`question-${questionIndex}`);
+            if (questionElement) {
+                questionElement.remove();
+            }
             
             // 重新编号剩余的问题
             const questions = document.querySelectorAll('.question');
             questions.forEach((question, index) => {
                 question.id = `question-${index}`;
-                question.querySelector('label').textContent = `问题 ${index + 1}`;
+                const questionTitle = question.querySelector('.question-title');
+                if (questionTitle) {
+                    questionTitle.textContent = `问题 ${index + 1}`;
+                }
                 
-                const optionsContainer = question.querySelector('.options');
-                optionsContainer.id = `options-${index}`;
+                const optionsContainer = question.querySelector('.options-container');
+                if (optionsContainer) {
+                    optionsContainer.id = `options-${index}`;
+                }
                 
                 // 更新事件处理函数
-                question.querySelector('.question-type').setAttribute('onchange', `updateOptions(${index})`);
-                question.querySelector('button[onclick*="addOption"]').setAttribute('onclick', `addOption(${index})`);
-                question.querySelector('button[onclick*="removeQuestion"]').setAttribute('onclick', `removeQuestion(${index})`);
+                const questionTypeSelect = question.querySelector('.question-type');
+                if (questionTypeSelect) {
+                    questionTypeSelect.setAttribute('onchange', `updateQuestionOptions(${index})`);
+                }
+                
+                const addOptionBtn = question.querySelector('button[onclick*="addOption"]');
+                if (addOptionBtn) {
+                    addOptionBtn.setAttribute('onclick', `addOption(${index})`);
+                }
+                
+                const removeQuestionBtn = question.querySelector('button[onclick*="removeQuestion"]');
+                if (removeQuestionBtn) {
+                    removeQuestionBtn.setAttribute('onclick', `removeQuestion(${index})`);
+                }
             });
         }
         
-        // 保存问卷
+        // 修复10：保存问卷
         function saveQuestionnaire() {
             const title = document.getElementById('questionnaireTitle').value.trim();
             const description = document.getElementById('questionnaireDescription').value.trim();
@@ -548,8 +750,13 @@
             
             const questions = [];
             document.querySelectorAll('.question').forEach(questionElement => {
-                const text = questionElement.querySelector('.question-text').value.trim();
-                const type = questionElement.querySelector('.question-type').value;
+                const textInput = questionElement.querySelector('.question-text');
+                const typeSelect = questionElement.querySelector('.question-type');
+                
+                if (!textInput || !typeSelect) return;
+                
+                const text = textInput.value.trim();
+                const type = typeSelect.value;
                 
                 if (!text) return; // 跳过空问题
                 
@@ -560,7 +767,8 @@
                 
                 if (type !== 'text') {
                     const options = [];
-                    questionElement.querySelectorAll('.option-input').forEach(input => {
+                    const optionInputs = questionElement.querySelectorAll('.option-input');
+                    optionInputs.forEach(input => {
                         const optionText = input.value.trim();
                         if (optionText) {
                             options.push(optionText);
@@ -578,7 +786,10 @@
             }
             
             const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
+            const nextId = parseInt(localStorage.getItem('nextQuestionnaireId') || '1');
+            
             questionnaires.push({
+                id: nextId,
                 title,
                 description,
                 questions,
@@ -586,6 +797,7 @@
             });
             
             localStorage.setItem('questionnaires', JSON.stringify(questionnaires));
+            localStorage.setItem('nextQuestionnaireId', (nextId + 1).toString());
             
             // 清空表单
             document.getElementById('questionnaireTitle').value = '';
@@ -596,10 +808,24 @@
             showSection('home');
         }
         
-        // 加载可填写的问卷
+        // 修复11：填写问卷
+        function fillQuestionnaire(index) {
+            showSection('fill');
+            setTimeout(() => {
+                const select = document.getElementById('selectQuestionnaire');
+                if (select) {
+                    select.value = index;
+                }
+                displayQuestionnaireForFilling(index);
+            }, 100);
+        }
+        
+        // 修复12：加载可填写的问卷
         function loadQuestionnairesForFilling() {
             const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
             const select = document.getElementById('selectQuestionnaire');
+            
+            if (!select) return;
             
             select.innerHTML = '<option value="">-- 请选择问卷 --</option>';
             questionnaires.forEach((q, index) => {
@@ -614,9 +840,9 @@
             };
         }
         
-        // 显示要填写的问卷
+        // 修复13：显示要填写的问卷（修复代码截图中的错误）
         function displayQuestionnaireForFilling(index) {
-            if (index === '') {
+            if (index === '' || index === null || index === undefined) {
                 document.getElementById('questionnaireToFill').innerHTML = '';
                 document.getElementById('submitBtn').style.display = 'none';
                 return;
@@ -624,6 +850,12 @@
             
             const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
             const questionnaire = questionnaires[index];
+            
+            if (!questionnaire) {
+                document.getElementById('questionnaireToFill').innerHTML = '<p>问卷不存在</p>';
+                document.getElementById('submitBtn').style.display = 'none';
+                return;
+            }
             
             let html = `<h3>${questionnaire.title}</h3>`;
             if (questionnaire.description) {
@@ -635,21 +867,24 @@
                     <p><strong>${qIndex + 1}. ${q.text}</strong></p>`;
                 
                 if (q.type === 'text') {
-                    html += `<textarea class="answer" data-question-index="${qIndex}" placeholder="请输入您的回答" rows="3"></textarea>`;
-                } else if (q.type === 'radio') {
-                    q.options.forEach((option, oIndex) => {
-                        html += `<div class="option">
-                            <input type="radio" name="question-${qIndex}" value="${oIndex}" id="q${qIndex}o${oIndex}">
-                            <label for="q${qIndex}o${oIndex}">${option}</label>
-                        </div>`;
-                    });
-                } else if (q.type === 'checkbox') {
-                    q.options.forEach((option, oIndex) => {
-                        html += `<div class="option">
-                            <input type="checkbox" name="question-${qIndex}" value="${oIndex}" id="q${qIndex}o${oIndex}">
-                            <label for="q${qIndex}o${oIndex}">${option}</label>
-                        </div>`;
-                    });
+                    html += `<textarea class="text-answer" data-question-index="${qIndex}" placeholder="请输入您的回答" rows="3"></textarea>`;
+                } else if (q.type === 'radio' || q.type === 'checkbox') {
+                    const inputType = q.type === 'radio' ? 'radio' : 'checkbox';
+                    html += `<div class="options-container">`;
+                    
+                    if (q.options && q.options.length > 0) {
+                        q.options.forEach((option, oIndex) => {
+                            html += `
+                            <label class="option-item" for="q${qIndex}o${oIndex}">
+                                <input type="${inputType}" id="q${qIndex}o${oIndex}" name="question-${qIndex}" value="${oIndex}" class="${inputType}-input">
+                                <span class="option-label">${option}</span>
+                            </label>`;
+                        });
+                    } else {
+                        html += `<p>暂无选项</p>`;
+                    }
+                    
+                    html += `</div>`;
                 }
                 
                 html += `</div>`;
@@ -660,20 +895,16 @@
             document.getElementById('submitBtn').setAttribute('data-questionnaire-index', index);
         }
         
-        // 填写问卷
-        function fillQuestionnaire(index) {
-            showSection('fill');
-            setTimeout(() => {
-                document.getElementById('selectQuestionnaire').value = index;
-                displayQuestionnaireForFilling(index);
-            }, 100);
-        }
-        
-        // 提交问卷
+        // 修复14：提交问卷
         function submitQuestionnaire() {
             const questionnaireIndex = document.getElementById('submitBtn').getAttribute('data-questionnaire-index');
             const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
             const questionnaire = questionnaires[questionnaireIndex];
+            
+            if (!questionnaire) {
+                alert('问卷不存在');
+                return;
+            }
             
             const answers = [];
             let allAnswered = true;
@@ -682,8 +913,8 @@
                 let answer = null;
                 
                 if (q.type === 'text') {
-                    const textarea = document.querySelector(`.answer[data-question-index="${qIndex}"]`);
-                    answer = textarea.value.trim();
+                    const textarea = document.querySelector(`.text-answer[data-question-index="${qIndex}"]`);
+                    answer = textarea ? textarea.value.trim() : '';
                     if (!answer) allAnswered = false;
                 } else if (q.type === 'radio') {
                     const selected = document.querySelector(`input[name="question-${qIndex}"]:checked`);
@@ -713,17 +944,316 @@
             const responses = JSON.parse(localStorage.getItem('responses') || '[]');
             responses.push({
                 questionnaireIndex: parseInt(questionnaireIndex),
+                questionnaireId: questionnaire.id,
                 answers,
-                submitted: new Date().toISOString()
+                submitted: new Date().toISOString(),
+                respondent: `用户${responses.length + 1}`
             });
             
             localStorage.setItem('responses', JSON.stringify(responses));
             
-            alert('问卷提交成功！');
-            showSection('home');
+            // 显示成功消息
+            document.getElementById('responseMessage').classList.add('show');
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '已提交';
+            submitBtn.style.opacity = '0.7';
+            submitBtn.style.cursor = 'not-allowed';
+            
+            setTimeout(() => {
+                showSection('home');
+            }, 2000);
         }
         
-        // 加载可查看结果的问卷
+        // 修复15：查看结果
+        function viewResults(index) {
+            showSection('results');
+            setTimeout(() => {
+                const select = document.getElementById('selectQuestionnaireResults');
+                if (select) {
+                    select.value = index;
+                }
+                displayResults(index);
+            }, 100);
+        }
+        
+        // 修复16：加载可查看结果的问卷
         function loadQuestionnairesForResults() {
             const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
-            const select = document.getElementById('selectQuestionnaireResults'); }
+            const select = document.getElementById('selectQuestionnaireResults');
+            
+            if (!select) return;
+            
+            select.innerHTML = '<option value="">-- 请选择问卷 --</option>';
+            questionnaires.forEach((q, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = q.title;
+                select.appendChild(option);
+            });
+            
+            select.onchange = function() {
+                displayResults(this.value);
+            };
+        }
+        
+        // 修复17：显示结果
+        function displayResults(index) {
+            if (index === '' || index === null || index === undefined) {
+                document.getElementById('resultsContainer').innerHTML = '';
+                document.getElementById('exportBtn').style.display = 'none';
+                return;
+            }
+            
+            const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
+            const questionnaire = questionnaires[index];
+            
+            if (!questionnaire) {
+                document.getElementById('resultsContainer').innerHTML = '<p>问卷不存在</p>';
+                document.getElementById('exportBtn').style.display = 'none';
+                return;
+            }
+            
+            const responses = JSON.parse(localStorage.getItem('responses') || '[]')
+                .filter(r => r.questionnaireIndex == index);
+            
+            if (responses.length === 0) {
+                document.getElementById('resultsContainer').innerHTML = '<p>此问卷暂无回复。</p>';
+                document.getElementById('exportBtn').style.display = 'none';
+                return;
+            }
+            
+            let html = `<h3>${questionnaire.title} - 结果分析</h3>`;
+            html += `<p>共收集到 ${responses.length} 份回复</p>`;
+            
+            questionnaire.questions.forEach((q, qIndex) => {
+                html += `<div class="result-item">
+                    <div class="result-question">${qIndex + 1}. ${q.text}</div>`;
+                
+                if (q.type === 'text') {
+                    const textAnswers = responses.map(r => {
+                        const answer = r.answers.find(a => a.questionIndex === qIndex);
+                        return answer ? answer.answer : '';
+                    }).filter(a => a);
+                    
+                    if (textAnswers.length > 0) {
+                        html += '<div class="result-answers">';
+                        textAnswers.forEach(answer => {
+                            html += `<div class="result-answer">${answer}</div>`;
+                        });
+                        html += '</div>';
+                    } else {
+                        html += '<p>暂无文本回复</p>';
+                    }
+                } else {
+                    const answerCounts = {};
+                    if (q.options) {
+                        q.options.forEach((_, oIndex) => {
+                            answerCounts[oIndex] = 0;
+                        });
+                    }
+                    
+                    responses.forEach(r => {
+                        const answer = r.answers.find(a => a.questionIndex === qIndex);
+                        if (answer) {
+                            if (Array.isArray(answer.answer)) {
+                                answer.answer.forEach(a => {
+                                    answerCounts[a] = (answerCounts[a] || 0) + 1;
+                                });
+                            } else if (answer.answer !== null && answer.answer !== undefined) {
+                                answerCounts[answer.answer] = (answerCounts[answer.answer] || 0) + 1;
+                            }
+                        }
+                    });
+                    
+                    html += '<div class="result-answers">';
+                    if (q.options) {
+                        q.options.forEach((option, oIndex) => {
+                            const count = answerCounts[oIndex] || 0;
+                            const percentage = responses.length > 0 ? ((count / responses.length) * 100).toFixed(1) : 0;
+                            html += `<div class="result-answer">${option}: ${count} 票 (${percentage}%)</div>`;
+                        });
+                    }
+                    html += '</div>';
+                }
+                
+                html += '</div>';
+            });
+            
+            document.getElementById('resultsContainer').innerHTML = html;
+            document.getElementById('exportBtn').style.display = 'block';
+            document.getElementById('exportBtn').setAttribute('data-questionnaire-index', index);
+        }
+        
+        // 修复18：导出数据
+        function exportData() {
+            const index = document.getElementById('exportBtn').getAttribute('data-questionnaire-index');
+            const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
+            const questionnaire = questionnaires[index];
+            const responses = JSON.parse(localStorage.getItem('responses') || '[]')
+                .filter(r => r.questionnaireIndex == index);
+            
+            let csvContent = "data:text/csv;charset=utf-8,\ufeff";
+            
+            let header = "回复ID,提交时间";
+            questionnaire.questions.forEach((q, i) => {
+                header += `,"${q.text}"`;
+            });
+            csvContent += header + "\r\n";
+            
+            responses.forEach((response, rIndex) => {
+                let row = `${rIndex + 1},${response.submitted}`;
+                
+                response.answers.forEach(answer => {
+                    const question = questionnaire.questions[answer.questionIndex];
+                    let answerText = '';
+                    
+                    if (question.type === 'text') {
+                        answerText = answer.answer || '';
+                    } else if (question.type === 'radio') {
+                        const selectedOption = question.options[answer.answer[0]];
+                        answerText = selectedOption || '';
+                    } else if (question.type === 'checkbox') {
+                        const selectedOptions = answer.answer.map(idx => question.options[idx]).join('; ');
+                        answerText = selectedOptions || '';
+                    }
+                    
+                    answerText = answerText.replace(/"/g, '""');
+                    if (answerText.includes(',') || answerText.includes('"') || answerText.includes('\n')) {
+                        answerText = `"${answerText}"`;
+                    }
+                    
+                    row += `,${answerText}`;
+                });
+                
+                csvContent += row + "\r\n";
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `${questionnaire.title}_结果.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // 修复19：删除问卷
+        function deleteQuestionnaire(index) {
+            if (!confirm('确定要删除这个问卷吗？此操作不可撤销。')) {
+                return;
+            }
+            
+            const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
+            questionnaires.splice(index, 1);
+            localStorage.setItem('questionnaires', JSON.stringify(questionnaires));
+            
+            const responses = JSON.parse(localStorage.getItem('responses') || '[]')
+                .filter(r => r.questionnaireIndex != index);
+            localStorage.setItem('responses', JSON.stringify(responses));
+            
+            displayQuestionnaireList();
+            alert('问卷已删除');
+        }
+        
+        // 修复20：检查管理员密码
+        function checkAdminPassword() {
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === '100815') {
+                document.getElementById('adminPanel').style.display = 'block';
+                displayAdminResults();
+            } else {
+                alert('密码错误！');
+            }
+        }
+        
+        // 修复21：显示管理员结果
+        function displayAdminResults() {
+            const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
+            const responses = JSON.parse(localStorage.getItem('responses') || '[]');
+            
+            let html = '<p>欢迎站长 XZHV</p>';
+            html += `<p>系统中共有 ${questionnaires.length} 个问卷，收集到 ${responses.length} 份回复</p>`;
+            
+            if (questionnaires.length === 0) {
+                html += '<p>暂无问卷数据</p>';
+            } else {
+                questionnaires.forEach((questionnaire, index) => {
+                    const questionnaireResponses = responses.filter(r => r.questionnaireIndex == index);
+                    
+                    html += `<div class="result-item">
+                        <h4>${questionnaire.title}</h4>
+                        <p>描述: ${questionnaire.description || '无描述'}</p>
+                        <p>创建时间: ${new Date(questionnaire.created).toLocaleString()}</p>
+                        <p>回复数量: ${questionnaireResponses.length}</p>
+                        <button class="btn-primary btn-small" onclick="viewAdminQuestionnaireDetail(${index})">查看详情</button>
+                    </div>`;
+                });
+            }
+            
+            document.getElementById('adminResults').innerHTML = html;
+        }
+        
+        // 修复22：查看管理员问卷详情
+        function viewAdminQuestionnaireDetail(index) {
+            const questionnaires = JSON.parse(localStorage.getItem('questionnaires') || '[]');
+            const questionnaire = questionnaires[index];
+            const responses = JSON.parse(localStorage.getItem('responses') || '[]')
+                .filter(r => r.questionnaireIndex == index);
+            
+            let html = `<button class="btn-secondary btn-small" onclick="displayAdminResults()">返回列表</button>`;
+            html += `<h3>${questionnaire.title} - 详细数据</h3>`;
+            html += `<p>回复总数: ${responses.length}</p>`;
+            
+            questionnaire.questions.forEach((q, qIndex) => {
+                html += `<div class="result-item">
+                    <div class="result-question">${qIndex + 1}. ${q.text}</div>`;
+                
+                if (q.type !== 'text') {
+                    const answerCounts = {};
+                    if (q.options) {
+                        q.options.forEach((_, oIndex) => {
+                            answerCounts[oIndex] = 0;
+                        });
+                    }
+                    
+                    responses.forEach(r => {
+                        const answer = r.answers.find(a => a.questionIndex === qIndex);
+                        if (answer) {
+                            if (Array.isArray(answer.answer)) {
+                                answer.answer.forEach(a => {
+                                    answerCounts[a] = (answerCounts[a] || 0) + 1;
+                                });
+                            } else if (answer.answer !== null && answer.answer !== undefined) {
+                                answerCounts[answer.answer] = (answerCounts[answer.answer] || 0) + 1;
+                            }
+                        }
+                    });
+                    
+                    html += '<div class="result-answers">';
+                    if (q.options) {
+                        q.options.forEach((option, oIndex) => {
+                            const count = answerCounts[oIndex] || 0;
+                            const percentage = responses.length > 0 ? ((count / responses.length) * 100).toFixed(1) : 0;
+                            html += `<div class="result-answer">${option}: ${count} 票 (${percentage}%)</div>`;
+                        });
+                    }
+                    html += '</div>';
+                } else {
+                    const textAnswers = responses.map(r => {
+                        const answer = r.answers.find(a => a.questionIndex === qIndex);
+                        return answer ? answer.answer : '';
+                    }).filter(a => a);
+                    
+                    html += `<p>文本回复数量: ${textAnswers.length}</p>`;
+                }
+                
+                html += '</div>';
+            });
+            
+            document.getElementById('adminResults').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
